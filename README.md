@@ -57,8 +57,23 @@ The analysis was corrected and extended several times (input scaling, unfreezing
 
 ## Citation
 
-See `CITATION.cff`.
+If you use this code or these results, please cite:
+
+```bibtex
+@misc{sami2026accuracy,
+  author       = {Abdul,Sami},
+  title        = {Accuracy Is Not Attention: Confounders of Grad-CAM Comparisons Between Correct and Misclassified Medical Image Predictions},
+  year         = {2026},
+  institution  = {University of Milano-Bicocca},
+  howpublished = {\url{https://github.com/samiwadh/accuracy-is-not-attention}},
+  note         = {Code and results; trained models at \url{https://www.kaggle.com/datasets/samiwadho/accuracy-is-not-attention-grad-cam-artefacts}}
+}
+```
+
+GitHub also shows a **"Cite this repository"** button, generated from `CITATION.cff`.
 
 ## License
 
-Code: see `LICENSE`. Datasets keep their original licences.
+- **Code** (notebook and scripts): MIT License, see `LICENSE`.
+- **Results and trained models** (this repository's `results/` folder and the Kaggle dataset): [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). You may share and adapt them for non-commercial purposes, with credit.
+- **Original datasets** are not redistributed and keep their own licences and terms of use; please check each source before use.
