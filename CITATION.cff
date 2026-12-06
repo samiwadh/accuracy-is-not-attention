@@ -1,10 +1,20 @@
 cff-version: 1.2.0
 message: "If you use this code or these results, please cite them as below."
+type: software
 title: "Accuracy Is Not Attention: Confounders of Grad-CAM Comparisons Between Correct and Misclassified Medical Image Predictions"
 authors:
   - family-names: Sami
     given-names: Abdul
     affiliation: "University of Milano-Bicocca"
-version: "3.0"
-date-released: 2026-11-13
+version: "5.0"
+date-released: 2026-11-27
+license: MIT
 repository-code: "https://github.com/samiwadh/accuracy-is-not-attention"
+url: "https://www.kaggle.com/datasets/samiwadho/accuracy-is-not-attention-grad-cam-artefacts"
+abstract: "Code and results for a study testing whether Grad-CAM heatmap differences between correct and misclassified medical image predictions reflect where models attend, or lesion size, the explanation target and the ReLU."
+keywords:
+  - Grad-CAM
+  - explainable AI
+  - medical imaging
+  - deep learning
+  - faithfulness
