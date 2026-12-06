@@ -9,9 +9,11 @@ The question: when Grad-CAM heatmaps of correct and misclassified predictions di
 | Path | Content |
 |---|---|
 | `Accuracy_Is_Not_Attention_v5.ipynb` | The full analysis: data loading, training, evaluation, Grad-CAM, statistics, figures |
-| `results/table_*_all_runs.csv` | All result tables used in the paper (one file per analysis, all runs) |
-| `results/protocol_frozen.json` | SIIM-ACR analysis plan, stored with its SHA-256 hash before training |
-| `paper/` | Manuscript (PDF and LaTeX) |
+| `Paper/` | Manuscript, current version R5 (PDF and LaTeX) |
+| `figures/` | All figures of the paper (R5) |
+| `results/` | All result tables used in the paper (`table_*_all_runs.csv`, one file per analysis) |
+| `protocol_frozen.json` | SIIM-ACR analysis plan, stored with its SHA-256 hash before training |
+| `CHANGELOG.md` | How the study changed from the first version to R5 |
 | `requirements.txt` | Python packages |
 
 Per-image results and the trained models (27 checkpoints) are on Kaggle:
@@ -19,16 +21,16 @@ https://www.kaggle.com/datasets/samiwadho/accuracy-is-not-attention-grad-cam-art
 
 ## Datasets
 
-Images are **not** redistributed. Download them from the original sources and place them under `Dataset/`:
+The images are **not** included here or on Kaggle. Download them from the original sources and place them under `Dataset/`:
 
-| Folder | Dataset | Used for |
-|---|---|---|
-| `Dataset/skin` | ISIC 2016 (Task 1 masks + Task 3 labels) | main analysis |
-| `Dataset/chest_xray` | NIH ChestX-ray14, archives `images_001`, `images_002`, `Data_Entry_2017.csv`, `BBox_List_2017.csv` | main analysis |
-| `Dataset/siim` | SIIM-ACR pneumothorax, PNG release (vbookshelf, Kaggle) | replication |
-| `Dataset/brain_figshare` | figshare brain tumour dataset (Cheng et al.) | main analysis, DenseNet121 |
-| `Dataset/brain` | Kaggle brain tumour MRI (Nickparvar) | classification only |
-| `Dataset/histopathology` | BACH (ICIAR 2018) | classification only |
+| Folder | Dataset | Source | Used for |
+|---|---|---|---|
+| `Dataset/skin` | ISIC 2016 (Task 1 masks + Task 3 labels) | https://challenge.isic-archive.com/data/#2016 | main analysis |
+| `Dataset/chest_xray` | NIH ChestX-ray14 (archives `images_001`, `images_002`, `Data_Entry_2017.csv`, `BBox_List_2017.csv`) | https://nihcc.app.box.com/v/ChestXray-NIHCC | main analysis |
+| `Dataset/siim` | SIIM-ACR pneumothorax, PNG release | https://www.kaggle.com/datasets/vbookshelf/pneumothorax-chest-xray-images-and-masks | replication |
+| `Dataset/brain_figshare` | figshare brain tumour dataset (Cheng et al.) | https://figshare.com/articles/dataset/brain_tumor_dataset/1512427 | main analysis, DenseNet121 |
+| `Dataset/brain` | Brain tumour MRI (Nickparvar) | https://www.kaggle.com/datasets/masoudnickparvar/brain-tumor-mri-dataset | classification only |
+| `Dataset/histopathology` | BACH (ICIAR 2018) | https://iciar2018-challenge.grand-challenge.org/ | classification only |
 
 The notebook converts figshare and SIIM-ACR to PNG on first use and checks the masks visually.
 
@@ -53,7 +55,7 @@ Each profile trains three seeds (42, 43, 44); finished checkpoints are reused on
 
 ## History
 
-The analysis was corrected and extended several times (input scaling, unfreezing, held-out annotations, fixed explanation target, patient-level bootstrap, ReLU analysis, deletion test, SIIM-ACR, DenseNet121). Every change and its effect on the results is listed in Appendix E of the paper.
+The analysis was corrected and extended several times (input scaling, unfreezing, held-out annotations, fixed explanation target, patient-level bootstrap, ReLU analysis, deletion test, SIIM-ACR, DenseNet121). See `CHANGELOG.md`; every change and its effect on the results is also listed in Appendix E of the paper.
 
 ## Citation
 
@@ -61,7 +63,7 @@ If you use this code or these results, please cite:
 
 ```bibtex
 @misc{sami2026accuracy,
-  author       = {Abdul,Sami},
+  author       = {Sami, Abdul},
   title        = {Accuracy Is Not Attention: Confounders of Grad-CAM Comparisons Between Correct and Misclassified Medical Image Predictions},
   year         = {2026},
   institution  = {University of Milano-Bicocca},
@@ -75,5 +77,5 @@ GitHub also shows a **"Cite this repository"** button, generated from `CITATION.
 ## License
 
 - **Code** (notebook and scripts): MIT License, see `LICENSE`.
-- **Results and trained models** (this repository's `results/` folder and the Kaggle dataset): [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). You may share and adapt them for non-commercial purposes, with credit.
+- **Results and trained models** (`results/` and the Kaggle dataset): [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). You may share and adapt them for non-commercial purposes, with credit.
 - **Original datasets** are not redistributed and keep their own licences and terms of use; please check each source before use.
